@@ -117,7 +117,7 @@ public class CentralServer
 				System.out.println("    http://localhost:8182/inflect_people/[query]?gender=[m/f] : generate all inflectional forms of phrase, assuming that it is is a Latvianized person name");
 				System.out.println("    http://localhost:8182/inflect_people/en/[query]?gender=[m/f] : generate all inflectional forms of phrase, assuming that it is a Latvianized person name (English attributes)");
 				System.out.println("    http://localhost:8182/tokenize_[lvs/ltg]/[query] or POST to http://localhost:8182/tokenize_[lvs/ltg] : tokenization of sentences");
-				System.out.println(" -transcriber (currently WIP stubs)");
+				System.out.println(" -transcription (currently WIP stubs)");
 				System.out.println("    http://localhost:8182/inflect_pronounce_general_lvs/[word]?pronunc=[pronunciation] : generate all inflectional forms with phonetic transcription from a lemma and lemma transcription");
 				System.out.println("    http://localhost:8182/inflect_pronounce_general_lvs/en/[word]?pronunc=[pronunciation] : generate all inflectional forms with their phonetic transcriptions from a lemma and lemma transcription (English attributes)");
 				System.out.println("    http://localhost:8182/inflect_pronounce_with_data/[query] : generate all inflectional forms with their phonetic transcriptions from a lemma, given paradigm, lemma transcription, as well as optional stems and attributes");
