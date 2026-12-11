@@ -35,7 +35,7 @@ public class SuitableParadigmResource extends ServerResource {
 		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 
 		Analyzer analyzer = latgalian
-				? CentralServer.getLatgalian_analyzer() : CentralServer.getAnalyzer();
+				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 		analyzer.guessAllParadigms = true;
 		analyzer.enableAllGuesses = true;
 		List<Paradigm> paradigms = analyzer.suitableParadigms(query);

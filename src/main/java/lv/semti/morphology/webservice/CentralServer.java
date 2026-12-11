@@ -29,8 +29,8 @@ public class CentralServer
     static synchronized Analyzer getAnalyzer() { return CentralServer.analyzer; }
     static synchronized void setAnalyzer(Analyzer analyzer) { CentralServer.analyzer = analyzer; }
     static private Analyzer latgalian_analyzer;
-    static synchronized Analyzer getLatgalian_analyzer() { return CentralServer.latgalian_analyzer; }
-    static synchronized void setLatgalian_analyzer(Analyzer analyzer) { CentralServer.latgalian_analyzer = analyzer; }
+    static synchronized Analyzer getLatgalianAnalyzer() { return CentralServer.latgalian_analyzer; }
+    static synchronized void setLatgalianAnalyzer(Analyzer analyzer) { CentralServer.latgalian_analyzer = analyzer; }
 	static private Morphotranscriber transcriber;
 	static synchronized Morphotranscriber getTranscriber() {return CentralServer.transcriber; }
 	static public TagSet tagset;

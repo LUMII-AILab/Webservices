@@ -21,7 +21,8 @@ public class InfoResource extends ServerResource {
             // Version info
             return new StringRepresentation(
                     "Software version: " + CentralServer.getAnalyzer().getRevision() +
-                            "; data version: " + CentralServer.getAnalyzer().getSecondaryRevisions(),
+                            "; LVS data version: " + CentralServer.getAnalyzer().getSecondaryRevisions() +
+                            "; LTG data version: " + CentralServer.getLatgalianAnalyzer().getSecondaryRevisions(),
                     MediaType.TEXT_HTML);
         } else if (tail != null && !tail.isEmpty()) {
             // 404 for unknown
@@ -38,6 +39,8 @@ public class InfoResource extends ServerResource {
         if (CentralServer.debug || CentralServer.enableLexiconReloader) {
             sb.append(" &mdash; ");
             sb.append(CentralServer.getAnalyzer().getSecondaryRevisions());
+            sb.append(", ");
+            sb.append(CentralServer.getLatgalianAnalyzer().getSecondaryRevisions());
         }
         sb.append("</h3>\n<ul>\n");
         addGetLink(sb, "analyze_lvs/doma", "/analyze_lvs/[word]", "morphological analysis of the word, with <em>?guess=[true/false]</em> can regulate out-of-lexicon guessing (JSON)");

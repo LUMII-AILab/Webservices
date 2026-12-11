@@ -69,7 +69,7 @@ public class InflectWithParadigmGeneric extends ServerResource
 		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		if (paradigm == null || query == null || query.isEmpty()) return null;
 		Analyzer analyzer = paradigm.name.endsWith("-ltg")
-				? CentralServer.getLatgalian_analyzer() : CentralServer.getAnalyzer();
+				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 
 		// 2026-07-21: I'm not completely sure, if and when guess parameter
 		// influences inflection generation with given paradigm. More research
@@ -142,7 +142,7 @@ public class InflectWithParadigmGeneric extends ServerResource
 		} catch (NumberFormatException e) {
 			// Using paradigm names
 			if (paradigmParam.endsWith("ltg")) {
-				analyzer = CentralServer.getLatgalian_analyzer();
+				analyzer = CentralServer.getLatgalianAnalyzer();
 			}
 			paradigm = analyzer.paradigmByName(paradigmParam);
 		}

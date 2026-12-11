@@ -63,7 +63,7 @@ public class InflectWithHeuristicsGeneric extends ServerResource {
     public List<Collection<Wordform>> inflect(String query, String queryPronunciation, boolean guess, boolean latgalian) {
 		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		Analyzer analyzer = latgalian
-				? CentralServer.getLatgalian_analyzer() : CentralServer.getAnalyzer();
+				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 
 		analyzer.enableGuessing = guess;
 		analyzer.enableVocative = true;

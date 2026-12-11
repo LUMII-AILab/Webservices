@@ -76,7 +76,7 @@ public class TokenResource extends ServerResource {
 
 	private String analyze(String query, String language, boolean latgalian, boolean guess) {
 		Analyzer analyzer = latgalian
-				? CentralServer.getLatgalian_analyzer() : CentralServer.getAnalyzer();
+				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 
 		analyzer.enableGuessing = guess;
 		analyzer.enableVocative = true;

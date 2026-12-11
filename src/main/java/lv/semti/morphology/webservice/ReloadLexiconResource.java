@@ -8,8 +8,6 @@ import org.restlet.resource.Post;
 import org.restlet.resource.ServerResource;
 
 import java.io.*;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Date;
@@ -201,7 +199,7 @@ class Reloader {
 			Analyzer analyzer = new Analyzer(lexiconFileName,false);
 			if (this.latgalian) {
 				analyzer.setCacheSize(100);
-				CentralServer.setLatgalian_analyzer(analyzer);
+				CentralServer.setLatgalianAnalyzer(analyzer);
 			} else {
 				analyzer.setCacheSize(1000);
 				CentralServer.setAnalyzer(analyzer);

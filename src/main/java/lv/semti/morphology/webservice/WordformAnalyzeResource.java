@@ -33,7 +33,7 @@ public class WordformAnalyzeResource extends ServerResource {
 			System.out.println("Latgalian: " + latgalian + ", guessing: " + guess + ", English: " + "EN".equalsIgnoreCase(language));
 
 		Analyzer analyzer = latgalian
-				? CentralServer.getLatgalian_analyzer() : CentralServer.getAnalyzer();
+				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 
 		analyzer.enableGuessing = guess;
 		analyzer.enableVocative = true;
