@@ -88,7 +88,9 @@ Pārveido teikumu par json masīvu ar vienībām, to pamatformām un tagiem. Ar 
 
 ## Ar transkribētāju pieejamie servisi
 
-Lai lietotu šos servisus, ar serviss jāstartē ar karodziņu karodziņu `-transcription`, kas ieslēdz fonētiskā transkribētāja lietošanu. Jārēķinās, ka šobrīd lietotais transkribētājs ir izstrādes stadijā un daudziem vārdiem vēl nedod jēgpilnas izrunas. Tas nav pieejami latgaliešu valodai.
+Lai lietotu šos servisus, ar serviss jāstartē ar karodziņu karodziņu `-transcription`, kas ieslēdz fonētiskā transkribētāja lietošanu. Jārēķinās, ka šobrīd lietotais transkribētājs ir izstrādes stadijā – tajā vēl nav pievienoti likumi, kas apraksta atsevišķām vārdformām piemītošas ortogrāfijā neatspoguļotas skaņu pārmaiņas, piemēram, šaurā un platā e pārmaiņas "cerēt" > "cer". Tas nav pieejams latgaliešu valodai.
+
+
 
 
 ### Fonētiskā transkripcija, izmantojot vārdformu ģenerēšanu bez papildinformācijas (JSON)
@@ -96,14 +98,14 @@ Lai lietotu šos servisus, ar serviss jāstartē ar karodziņu karodziņu `-tran
 - `http://localhost:8182/inflect_pronounce_general_lvs/[vārds]?pronunc=[izruna]`: http://localhost:8182/inflect_pronounce_general_lvs/rēgs?pronunc=rĒ%3Dks
 - `http://localhost:8182/inflect_pronounce_general_lvs/en/[vārds]?pronunc=[izruna]`: http://localhost:8182/inflect_pronounce_general_lvs/en/rēgs?pronunc=rĒ%3Dks
 
-Tiek pieņemts, ka parametrs ir viens vārds pamatformā, tiek izvadīti visi vārdformas locījumi. Ar `?guess=[true/false]` var regulēt leksikonā neesošo vārdu minēšanu, pēc noklusējuma nemin.
+Tiek pieņemts, ka parametrs ir viens vārds pamatformā, tiek izvadīti visi vārdformas locījumi ar izrunām LVFMA [formātā](https://parruna.app.ailab.lv/transkribetajs/guidelines). Ar `?guess=[true/false]` var regulēt leksikonā neesošo vārdu minēšanu, pēc noklusējuma nemin.
 
 Zināmās problēmas: homonīmiem atdod vienu variantu.
 
 
 ### Fonētiskā transkripcija, izmantojot vārdformu ģenerēšanu ar papildinformāciju (JSON)
 
-Izruna jānorāda LVFMAT formātā.
+Izruna jānorāda LVFMA formātā.
 
 - `http://localhost:8182/inflect_pronounce_with_data/[vārds]?pronunc=[izruna]&paradigm=[paradigma]`: http://localhost:8182/inflect_pronounce_with_data/rēgs?pronunc=rĒ%3Dks&paradigm=noun-1a
 - `http://localhost:8182/inflect_pronounce_with_data/[vārds]?pronunc=[izruna]&paradigm=[paradigma]&stem1=[nenoteiksmes celms]&stem2=[tagadnes celms]&stem3=[pagātnes celms]`: http://localhost:8182/inflect_pronounce_with_data/aust?pronunc=a_ust&paradigm=verb-1&stem1=aus&stem2=aust&stem3=aus (pirmās konjugācijas verbiem vajag celmus, lai pareizi locītu)
@@ -138,5 +140,5 @@ Tad ar POST pieprasījumu:
 
 ## Versiju informācija
 
-- Versijas otrā pozīcija norāda Tēzaura versiju (gadu un versijas numuru tajā gadā), ko izmanto iekļautais morfoloģijas serviss.
+- Versijas otrā pozīcija norāda Tēzaura versiju (gadu un ceturkšņa numuru tajā gadā, sākot ar ziemas ceturksni kā pirmo), ko izmanto iekļautais morfoloģijas serviss.
 - 3.x versijas (pirmā ir 3.202701.0) vairs neiekļauj morfoloģisko tagotāju kā servisu sakarā ar to, ka agrāk iekļautais tagotājs ir novecojis un izmanto novecojušu, LNKK nepiemērotu, tagseta versiju, bet jaunākais tagotājs vairs neizmanto Java un nav ērti integrējams Java infrastruktūrā. Ja vēlaties izmantot jaunāko tagotāju, sk. https://github.com/LUMII-AILab/lvnlp. Ja vēlaties izmantot veco tagotāju, sk. https://github.com/LUMII-AILab/LVTagger vai pēdējo Maven relīzi pkg:maven/lv.ailab.morphology/tagger@2.202604.1
