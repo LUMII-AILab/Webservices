@@ -4,6 +4,9 @@ import org.restlet.data.Status;
 import org.restlet.resource.Get;
 import org.restlet.resource.ServerResource;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
 public class TranscriptionConversionResource extends ServerResource {
 	@Get
 	public String retrieve() {
@@ -12,6 +15,7 @@ public class TranscriptionConversionResource extends ServerResource {
 		getResponse().setAccessControlAllowOrigin("*");
 		String type = (String) getRequest().getAttributes().get("type");
 		String query = (String) getRequest().getAttributes().get("query");
+		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		String result = null;
 		if (type == null || type.isEmpty() || query == null || query.isEmpty()) {
 			// 404 for unknown
@@ -25,6 +29,12 @@ public class TranscriptionConversionResource extends ServerResource {
 			result = CentralServer.getTranscriber().lvmfaToIpa(query);
 		else if (type.equalsIgnoreCase("lfa"))
 			result = CentralServer.getTranscriber().lvmfaToLfa(query);
+
+		if (CentralServer.debug)
+			System.out.println(getRequest().getMethod().getName() +
+					" call result in " + this.getClass().getName() +
+					" for type " + type + " and parameter " + query +
+					" is " + result);
 
 		if (result == null || result.isEmpty()) {
 			// 404 for unknown

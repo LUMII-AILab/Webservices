@@ -41,6 +41,7 @@ public class InflectWithHeuristicsGeneric extends ServerResource {
 			return null;
 		}
 		String query = (String) getRequest().getAttributes().get("query");
+		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		String language = (String) getRequest().getAttributes().get("language");
 		String pronunc = getQuery().getValues("pronunc");
 		boolean guess = "true".equalsIgnoreCase(getQuery().getValues("guess"));
@@ -61,7 +62,6 @@ public class InflectWithHeuristicsGeneric extends ServerResource {
 	}
 
     public List<Collection<Wordform>> inflect(String query, String queryPronunciation, boolean guess, boolean latgalian) {
-		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		Analyzer analyzer = latgalian
 				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
 

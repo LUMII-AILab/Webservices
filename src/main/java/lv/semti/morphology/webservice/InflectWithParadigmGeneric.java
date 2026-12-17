@@ -35,6 +35,7 @@ public class InflectWithParadigmGeneric extends ServerResource
 			System.out.println(getRequest().getMethod().getName() + " call handled by service " + this.getClass().getName());
 		getResponse().setAccessControlAllowOrigin("*");
 		String query = (String) getRequest().getAttributes().get("query");
+		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		String language = (String) getRequest().getAttributes().get("language");
 		String inflmisc = getQuery().getValues("inflmisc");
 		String pronunc = getQuery().getValues("pronunc");
@@ -66,7 +67,6 @@ public class InflectWithParadigmGeneric extends ServerResource
 	}
 
 	public List<Wordform> inflect(String query, String queryPronunciation, Paradigm paradigm, String stem1, String stem2, String stem3, AttributeValues lemmaAttrs) {
-		query = URLDecoder.decode(query, StandardCharsets.UTF_8);
 		if (paradigm == null || query == null || query.isEmpty()) return null;
 		Analyzer analyzer = paradigm.name.endsWith("-ltg")
 				? CentralServer.getLatgalianAnalyzer() : CentralServer.getAnalyzer();
