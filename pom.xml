@@ -5,7 +5,7 @@
 	<groupId>lv.ailab.morphology</groupId>
 	<artifactId>webservices</artifactId>
 	<packaging>jar</packaging>
-	<version>3.202701.0-SNAPSHOT</version>
+	<version>3.202701.0</version>
 	<name>Tēzaurs.lv Webservice API</name>
 	<description>Webservice API for Tēzaurs.lv and other ailab.lv Latvian computational linguistic tools</description>
 	<url>https://github.com/LUMII-AILab/Webservices</url>
@@ -81,12 +81,12 @@
 		<dependency>
 			<groupId>lv.ailab.morphology</groupId>
 			<artifactId>morphology</artifactId>
-			<version>3.202701.0-SNAPSHOT</version>
+			<version>3.202701.0</version>
 		</dependency>
 		<dependency>
 			<groupId>lv.ailab.morphotranscriber</groupId>
 			<artifactId>MorphoTranscriber</artifactId>
-			<version>1.202701.0-SNAPSHOT</version>
+			<version>1.202701.0</version>
 		</dependency>
 		<dependency>
 			<groupId>com.googlecode.json-simple</groupId>
@@ -113,7 +113,7 @@
 			<!-- google-collections part of guava now -->
 			<groupId>com.google.guava</groupId>
 			<artifactId>guava</artifactId>
-			<version>33.6.0-jre</version>
+			<version>33.8.0-jre</version>
 		</dependency>
 		<dependency>
             <groupId>com.google.code.gson</groupId>
@@ -167,7 +167,7 @@
 	        <plugin>
 	          <groupId>org.sonatype.central</groupId>
 	          <artifactId>central-publishing-maven-plugin</artifactId>
-	          <version>0.9.0</version>
+	          <version>0.12.0</version>
 	          <extensions>true</extensions>
 	          <configuration>
 	            <publishingServerId>central</publishingServerId>
